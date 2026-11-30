@@ -46,7 +46,9 @@ textarea.input { min-height: 90px; resize: vertical; line-height: 1.45; }
 .rte-bar button:hover { background: var(--yellow); }
 .rte-bar .sw { min-width: 32px; padding: 0; } .rte-bar .sw i { display: block; width: 16px; height: 16px; border-radius: 50%; margin: auto; }
 .rte-bar .sep { width: 1px; height: 22px; background: var(--hair); margin: 0 4px; }
-#ev-colors { display: contents; }
+.rte-ed.small { min-height: 90px; }
+.guestbox { margin-top: 12px; } .guestbox textarea { min-height: 96px; font-size: 15px; } .guestbox hr { border: none; border-top: 1px solid var(--hair); margin: 16px 0; }
+.linkrow { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; } .linkrow code { font-size: 13px; background: var(--paper); border: 1px solid var(--hair); border-radius: 6px; padding: 6px 8px; overflow-wrap: anywhere; flex: 1; min-width: 200px; }
 .rte-ed { min-height: 180px; line-height: 1.5; overflow-wrap: anywhere; }
 .rte-ed:empty::before { content: attr(data-ph); color: var(--grey); }
 .rte-ed:focus { outline: 3px solid var(--yellow); outline-offset: 1px; }
@@ -129,32 +131,33 @@ table.t th { font-size: 12.5px; text-transform: uppercase; letter-spacing: .04em
             <div class="field"><label for="ev-aud">Invité·es</label><select class="input" id="ev-aud"><option value="tous">Tous les membres à jour</option><option value="actifs">Membres actifs seulement</option></select></div>
           </div>
         </div>
+        <div class="field"><span class="label">Mot d'accompagnement <span style="font-weight:400;color:var(--grey)">(facultatif — quelques lignes en haut de l'e-mail, avant « Prochain événement »)</span></span>
+          <p class="note" style="margin:0 0 8px">Pour dire en quelques mots pourquoi vous écrivez, par exemple : « Bonjour à toutes et à tous, à l'approche de la Journée internationale des migrant·e·s, nous organisons… ». Signez si vous le souhaitez.</p>
+          <span class="label" id="ev-im-l" style="font-size:13px">Pour les membres</span>
+          <div class="rte"><div class="rte-bar" data-for="ev-intro-m"></div>
+            <div class="input rte-ed rich small" id="ev-intro-m" contenteditable="true" role="textbox" aria-multiline="true" aria-labelledby="ev-im-l" data-ph="Bonjour à toutes et à tous,…"></div></div>
+          <span class="label" id="ev-ig-l" style="font-size:13px;margin-top:12px">Pour les invité·es extérieur·es <span style="font-weight:400;color:var(--grey)">(vide = même texte que pour les membres)</span></span>
+          <div class="rte"><div class="rte-bar" data-for="ev-intro-g"></div>
+            <div class="input rte-ed rich small" id="ev-intro-g" contenteditable="true" role="textbox" aria-multiline="true" aria-labelledby="ev-ig-l" data-ph="Bonjour, le GRAH est une association nîmoise…"></div></div>
+        </div>
         <div class="field"><span class="label" id="ev-desc-l">Présentation</span>
           <div class="rte">
-            <div class="rte-bar" id="ev-bar">
-              <button type="button" data-cmd="bold" title="Gras"><b>G</b></button>
-              <button type="button" data-cmd="italic" title="Italique"><i>I</i></button>
-              <button type="button" data-cmd="underline" title="Souligné"><u>S</u></button>
-              <span class="sep"></span>
-              <span id="ev-colors"></span>
-              <button type="button" data-cmd="mark" title="Surligner en jaune"><span style="background:#FFE800;padding:0 4px">ab</span></button>
-              <span class="sep"></span>
-              <button type="button" data-cmd="insertUnorderedList" title="Liste">• Liste</button>
-              <button type="button" data-cmd="link" title="Ajouter un lien">Lien</button>
-              <button type="button" data-cmd="unlink" title="Retirer le lien">Retirer le lien</button>
-              <button type="button" data-cmd="removeFormat" title="Effacer la mise en forme">Effacer</button>
-            </div>
+            <div class="rte-bar" data-for="ev-desc"></div>
             <div class="input rte-ed rich" id="ev-desc" contenteditable="true" role="textbox" aria-multiline="true" aria-labelledby="ev-desc-l" data-ph="Ce que l'on fera, ce qu'il faut apporter…"></div>
           </div></div>
         <div class="field"><span class="label">Image <span style="font-weight:400;color:var(--grey)">(affiche ou photo, en haut de l'invitation)</span></span>
           <div class="art" style="align-items:center"><div id="ev-thumb"></div><div><button class="link" id="ev-img-btn">Choisir une image</button> <button class="link" id="ev-img-del" hidden>Retirer</button><input type="file" id="ev-img" accept="image/*" hidden></div></div></div>
         <div class="btns"><button class="btn yellow" id="ev-save"><span>Enregistrer le brouillon</span></button><button class="link" id="ev-reset">Nouvel événement</button></div>
-        <p class="note">Un brouillon n'est visible que par le bureau (onglet « Vie de l'asso » de l'espace membre). Envoyez-vous un e-mail test, puis publiez : seul·es les membres à jour de cotisation sont invité·es. Un rappel part automatiquement 2 jours avant aux personnes inscrites.</p>
+        <p class="note">Un brouillon n'est visible que par le bureau (onglet « Vie de l'asso » de l'espace membre). Envoyez-vous un e-mail test, puis publiez : les membres à jour de cotisation sont invité·es, ainsi que les personnes extérieures que vous ajoutez (bouton « Invité·es extérieur·es »). Un rappel part automatiquement 2 jours avant aux personnes inscrites.</p>
         <p class="err" id="ev-err"></p>
       </div>
       <h2>Événements</h2>
       <div id="ev-list"></div>
       <div id="ev-detail"></div>
+      <h2>Carnet d'adresses des invité·es extérieur·es</h2>
+      <p class="note">Les personnes ajoutées par le bureau ou inscrites par un lien (si elles ont accepté d'être réinvitées). Elles peuvent se désinscrire à tout moment par le lien en bas de chaque invitation.</p>
+      <div class="btns"><button class="link" id="gb-show">Afficher le carnet</button></div>
+      <div id="gb-list"></div>
     </section>
 
     <section data-panel="ag" hidden>
@@ -500,22 +503,35 @@ function evForm(e) {
   $('ev-end').value = e ? dtIn(e.ends_at) : ''; $('ev-replyby').value = e ? dtIn(e.reply_by) : '';
   $('ev-place').value = e ? e.place : 'Atelier GRAH, 10 Place Avogadro, 30900 Nîmes'; $('ev-cap').value = e && e.capacity ? e.capacity : '';
   $('ev-aud').value = e ? e.audience : 'tous'; $('ev-desc').innerHTML = e ? GRAH.rich(e.description) : '';
+  $('ev-intro-m').innerHTML = e ? GRAH.rich(e.intro_membres || '') : ''; $('ev-intro-g').innerHTML = e ? GRAH.rich(e.intro_invites || '') : '';
   evImage = e ? e.image : ''; evThumb();
   $('ev-save').querySelector('span').textContent = !e ? 'Enregistrer le brouillon' : e.status === 'publie' ? 'Enregistrer les changements' : 'Enregistrer le brouillon';
   $('ev-err').textContent = '';
 }
 $('ev-reset').onclick = () => evForm(null);
-// petit éditeur : gras, italique, souligné, couleurs, surligné, liste, lien
-(() => {
-  const ed = $('ev-desc');
-  $('ev-colors').innerHTML = Object.entries(GRAH.RICH_COLORS).map(([c, n]) => `<button type="button" class="sw" data-color="${c}" title="Texte ${n.toLowerCase()}"><i style="background:${c}"></i></button>`).join('');
+// petit éditeur : gras, italique, souligné, couleurs, surligné, liste, lien (présentation et mots d'accompagnement)
+const RTE_BAR = `<button type="button" data-cmd="bold" title="Gras"><b>G</b></button>
+  <button type="button" data-cmd="italic" title="Italique"><i>I</i></button>
+  <button type="button" data-cmd="underline" title="Souligné"><u>S</u></button>
+  <span class="sep"></span>
+  ${Object.entries(GRAH.RICH_COLORS).map(([c, n]) => `<button type="button" class="sw" data-color="${c}" title="Texte ${n.toLowerCase()}"><i style="background:${c}"></i></button>`).join('')}
+  <button type="button" data-cmd="mark" title="Surligner en jaune"><span style="background:#FFE800;padding:0 4px">ab</span></button>
+  <span class="sep"></span>
+  <button type="button" data-cmd="insertUnorderedList" title="Liste">• Liste</button>
+  <button type="button" data-cmd="link" title="Ajouter un lien">Lien</button>
+  <button type="button" data-cmd="unlink" title="Retirer le lien">Retirer le lien</button>
+  <button type="button" data-cmd="removeFormat" title="Effacer la mise en forme">Effacer</button>`;
+const richVal = (id) => $(id).textContent.trim() ? GRAH.rich($(id).innerHTML) : '';
+document.querySelectorAll('.rte-bar[data-for]').forEach((bar) => {
+  const ed = $(bar.dataset.for);
+  bar.innerHTML = RTE_BAR;
   let range = null;
   const keep = () => { const s = getSelection(); if (s.rangeCount && ed.contains(s.anchorNode)) range = s.getRangeAt(0).cloneRange(); };
   const back = () => { ed.focus(); if (range) { const s = getSelection(); s.removeAllRanges(); s.addRange(range); } };
   document.addEventListener('selectionchange', keep);
   const css = (on) => document.execCommand('styleWithCSS', false, on);
-  $('ev-bar').addEventListener('mousedown', (ev) => { if (ev.target.closest('button')) ev.preventDefault(); });
-  $('ev-bar').addEventListener('click', (ev) => {
+  bar.addEventListener('mousedown', (ev) => { if (ev.target.closest('button')) ev.preventDefault(); });
+  bar.addEventListener('click', (ev) => {
     const b = ev.target.closest('button'); if (!b) return;
     back();
     if (b.dataset.color) { css(true); document.execCommand('foreColor', false, b.dataset.color); css(false); return; }
@@ -538,7 +554,7 @@ $('ev-reset').onclick = () => evForm(null);
     const k = ev.key.toLowerCase(); if (k === 'b' || k === 'i' || k === 'u') { ev.preventDefault(); css(false); document.execCommand({ b: 'bold', i: 'italic', u: 'underline' }[k]); }
   });
   ed.addEventListener('input', () => { if (!ed.textContent.trim() && !ed.querySelector('li')) ed.innerHTML = ''; });
-})();
+});
 $('ev-img-btn').onclick = () => $('ev-img').click();
 $('ev-img-del').onclick = () => { evImage = ''; evThumb(); };
 $('ev-img').onchange = async () => {
@@ -558,12 +574,13 @@ $('ev-save').onclick = async () => {
   $('ev-err').textContent = '';
   if ($('ev-title').value.trim().length < 2) { $('ev-err').textContent = 'Indiquez un titre.'; return; }
   if (!$('ev-start').value) { $('ev-err').textContent = 'Indiquez la date et l’heure de début.'; return; }
-  const desc = $('ev-desc').textContent.trim() ? GRAH.rich($('ev-desc').innerHTML) : '';
+  const desc = richVal('ev-desc'), introM = richVal('ev-intro-m'), introG = richVal('ev-intro-g');
+  if (introM.length > 3000 || introG.length > 3000) { $('ev-err').textContent = 'Le mot d’accompagnement est trop long.'; return; }
   if (desc.length > 4000) { $('ev-err').textContent = 'La présentation est trop longue (raccourcissez le texte ou retirez un peu de mise en forme).'; return; }
   if ($('ev-end').value && $('ev-end').value < $('ev-start').value) { $('ev-err').textContent = 'La fin est avant le début.'; return; }
   try {
     const r = await rpc('save_event', { p: { id: $('ev-id').value, title: $('ev-title').value, starts_at: dtOut($('ev-start').value), ends_at: dtOut($('ev-end').value),
-      reply_by: dtOut($('ev-replyby').value), place: $('ev-place').value, capacity: $('ev-cap').value, audience: $('ev-aud').value, description: desc, image: evImage } });
+      reply_by: dtOut($('ev-replyby').value), place: $('ev-place').value, capacity: $('ev-cap').value, audience: $('ev-aud').value, description: desc, image: evImage, intro_membres: introM, intro_invites: introG } });
     if (r.event.status === 'publie') await notify('event_promoted', r.event.id);   // la jauge a pu augmenter
     if (r.changed && confirm('La date, l’horaire ou le lieu ont changé. Prévenir les invité·es par e-mail ?')) {
       await rpc('bump_event_change', { p_id: r.event.id });
@@ -582,13 +599,15 @@ async function loadEvents() {
       <div class="row"><div><b>${esc(e.title)}</b><div>${esc(GRAH.evWhen(e))}</div><div class="sub">${esc(e.place)} · ${e.audience === 'actifs' ? 'membres actifs' : 'tous les membres à jour'}${e.capacity ? ' · ' + e.capacity + ' places' : ''}</div></div>
         <span class="badge ${ES[e.status][1]}">${past && e.status === 'publie' ? 'Passé' : ES[e.status][0]}</span></div>
       ${e.status !== 'brouillon' ? `<div class="stats"><div class="stat"><b>${c.confirmes || 0}${e.capacity ? ' / ' + e.capacity : ''}</b><span>inscrit·es</span></div><div class="stat"><b>${c.attente || 0}</b><span>liste d'attente</span></div><div class="stat"><b>${c.peutetre || 0}</b><span>peut-être</span></div><div class="stat"><b>${c.non || 0}</b><span>ne viennent pas</span></div><div class="stat"><b>${c.sans_reponse || 0}</b><span>sans réponse</span></div></div>` : ''}
+      ${e.guests ? `<p class="note" style="margin-top:6px">dont ${e.guests} invité·e${e.guests > 1 ? 's' : ''} extérieur·e${e.guests > 1 ? 's' : ''}${e.status === 'brouillon' ? ' (recevront l’invitation à la publication)' : ''}${e.signup_token ? ' · lien d’inscription actif' : ''}</p>` : (e.signup_token ? '<p class="note" style="margin-top:6px">Lien d’inscription actif</p>' : '')}
       <div class="btns">
         ${e.status !== 'annule' && !past ? '<button class="link" data-edit>Modifier</button>' : ''}
         ${e.status === 'brouillon' ? '<button class="link" data-test>M’envoyer un e-mail test</button><a class="link" href="../#evenements" target="_blank">Voir dans l’espace membre</a><button class="btn yellow" data-publish><span>Publier et envoyer aux membres</span></button><button class="link" data-del>Supprimer</button>' : ''}
         ${e.status === 'publie' && !past ? '<button class="link" data-invite>Inviter les nouveaux membres</button>' : ''}
+        ${e.status !== 'annule' && !past ? '<button class="link" data-guests>Invité·es extérieur·es</button>' : ''}
         ${e.status !== 'brouillon' ? '<button class="link" data-detail>Réponses et liste de présence</button>' : ''}
         ${e.status === 'publie' && !past ? '<button class="link" data-cancel>Annuler l’événement</button>' : ''}
-      </div></div></div></div>`;
+      </div><div class="guestbox-slot"></div></div></div></div>`;
   }).join('') : '<p class="note">Aucun événement.</p>';
   $('ev-list').querySelectorAll('[data-id]').forEach(box => {
     const e = evs.find(x => x.id === box.dataset.id);
@@ -599,8 +618,8 @@ async function loadEvents() {
       catch (err) { toast(err.message, 5000); }
     });
     on('[data-publish]', async () => {
-      if (!confirm(`Publier « ${e.title} » et envoyer l’invitation aux ${e.audience === 'actifs' ? 'membres actifs' : 'membres'} à jour de cotisation ?\n\nVos réponses de test seront effacées.`)) return;
-      try { const r = await rpc('publish_event', { p_id: e.id }); const n = await notify('event', e.id); toast(`${r.invited} membres invités · ${n} e-mail(s) envoyé(s)`, 5000); loadEvents(); }
+      if (!confirm(`Publier « ${e.title} » et envoyer l’invitation aux ${e.audience === 'actifs' ? 'membres actifs' : 'membres'} à jour de cotisation${e.guests ? ` et aux ${e.guests} invité·es extérieur·es` : ''} ?\n\nVos réponses de test seront effacées.`)) return;
+      try { const r = await rpc('publish_event', { p_id: e.id }); const n = await notify('event', e.id); toast(`${r.invited} invité·es · ${n} e-mail(s) envoyé(s)`, 5000); loadEvents(); }
       catch (err) { toast(err.message, 5000); }
     });
     on('[data-invite]', async () => {
@@ -617,8 +636,87 @@ async function loadEvents() {
       catch (err) { toast(err.message, 5000); }
     });
     on('[data-detail]', () => showEventDetail(e.id));
+    on('[data-guests]', () => guestPanel(e, box));
   });
 }
+// invité·es extérieur·es d'un événement : coller des adresses, carnet, lien d'inscription
+const signupUrl = (t) => new URL('../../evenement/?i=' + t, location.href).href;
+function guestPanel(e, box) {
+  const slot = box.querySelector('.guestbox-slot');
+  if (slot.innerHTML) { slot.innerHTML = ''; return; }
+  const pub = e.status === 'publie';
+  slot.innerHTML = `<div class="box soft guestbox">
+    <b>Inviter des personnes extérieures</b>
+    <p class="note" style="margin:4px 0 8px">Collez des adresses e-mail : une par ligne ou séparées par des virgules, « Prénom Nom &lt;adresse&gt; » accepté (copie depuis Gmail ou un tableau). Elles partagent les places et la liste d’attente avec les membres. Une adresse de membre reçoit l’invitation de membre.</p>
+    <textarea class="input" data-g-text placeholder="marie.dupont@exemple.fr&#10;Paul Martin <paul@exemple.fr>"></textarea>
+    <div class="btns"><button class="btn yellow" data-g-add><span>${pub ? 'Ajouter et envoyer l’invitation' : 'Ajouter (envoi à la publication)'}</span></button><button class="link" data-g-book>Ajouter tout le carnet d’adresses</button></div>
+    <p class="note" data-g-res></p>
+    <hr>
+    <b>Lien d’inscription à partager</b>
+    <p class="note" style="margin:4px 0 8px">À publier sur Instagram ou à transmettre aux listes de diffusion des collectifs : on s’inscrit avec son nom et son e-mail, on reçoit une confirmation et un lien pour changer d’avis.</p>
+    <div data-g-link></div>
+  </div>`;
+  const res = slot.querySelector('[data-g-res]');
+  const after = async (msg) => {
+    let sent = 0;
+    if (pub) sent = await notify('event', e.id);
+    const text = msg + (pub ? ` · ${sent} invitation(s) envoyée(s).` : ' · Les invitations partiront à la publication.');
+    await loadEvents();
+    const nbox = $('ev-list').querySelector(`[data-id="${e.id}"]`);
+    if (nbox) { guestPanel(evs.find(x => x.id === e.id), nbox); nbox.querySelector('[data-g-res]').textContent = text; }
+  };
+  slot.querySelector('[data-g-add]').onclick = async () => {
+    const t = slot.querySelector('[data-g-text]').value;
+    if (!t.trim()) { res.textContent = 'Collez au moins une adresse.'; return; }
+    try {
+      const r = await rpc('add_event_guests', { p_event: e.id, p_text: t });
+      const parts = [`${r.added} personne(s) extérieure(s) ajoutée(s)`];
+      if (r.members) parts.push(`${r.members} membre(s)`);
+      if (r.already) parts.push(`${r.already} déjà invité·e(s)`);
+      if (r.unsubscribed) parts.push(`${r.unsubscribed} désinscrite(s) (non réinvitée(s))`);
+      if (r.invalid.length) parts.push(`non reconnu : ${r.invalid.join(' ; ')}`);
+      await after(parts.join(' · '));
+    } catch (err) { res.textContent = err.message; }
+  };
+  slot.querySelector('[data-g-book]').onclick = async () => {
+    if (!confirm('Inviter toutes les personnes du carnet d’adresses (sauf celles qui se sont désinscrites) ?')) return;
+    try { const r = await rpc('add_event_guest_book', { p_event: e.id }); await after(`${r.added} personne(s) du carnet ajoutée(s)`); }
+    catch (err) { res.textContent = err.message; }
+  };
+  guestLink(e, slot);
+}
+function guestLink(e, slot) {
+  const box = slot.querySelector('[data-g-link]'); if (!box) return;
+  if (e.status !== 'publie') { box.innerHTML = '<p class="note">Disponible après la publication.</p>'; return; }
+  box.innerHTML = e.signup_token
+    ? `<div class="linkrow"><code>${esc(signupUrl(e.signup_token))}</code><button class="btn" data-l-copy><span>Copier</span></button></div>
+       <div class="btns"><a class="link" href="${esc(signupUrl(e.signup_token))}" target="_blank" rel="noopener">Voir la page</a><button class="link" data-l-off>Désactiver le lien</button></div>`
+    : '<div class="btns"><button class="btn" data-l-on><span>Créer le lien d’inscription</span></button></div>';
+  const set = async (on) => {
+    try { e.signup_token = await rpc('event_signup_link', { p_event: e.id, p_on: on }); guestLink(e, slot); if (on) toast('Lien créé'); }
+    catch (err) { toast(err.message, 5000); }
+  };
+  box.querySelector('[data-l-on]')?.addEventListener('click', () => set(true));
+  box.querySelector('[data-l-off]')?.addEventListener('click', () => { if (confirm('Désactiver ce lien ? Les personnes déjà inscrites restent inscrites.')) set(false); });
+  box.querySelector('[data-l-copy]')?.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(signupUrl(e.signup_token)); toast('Lien copié'); } catch { toast('Copie impossible : sélectionnez le lien à la main', 4000); }
+  });
+}
+// carnet d'adresses
+$('gb-show').onclick = async () => {
+  if ($('gb-list').innerHTML) { $('gb-list').innerHTML = ''; $('gb-show').textContent = 'Afficher le carnet'; return; }
+  const g = await rpc('bureau_guests');
+  $('gb-show').textContent = 'Masquer le carnet';
+  $('gb-list').innerHTML = g.length ? `<div class="tablewrap"><table class="t"><thead><tr><th>Nom</th><th>E-mail</th><th>Événements</th><th>État</th><th></th></tr></thead><tbody>
+    ${g.map(x => `<tr data-g="${esc(x.id)}"><td>${esc(x.name || '—')}</td><td>${esc(x.email)}</td><td>${x.events} (inscrit·e ${x.came})</td>
+      <td>${x.unsubscribed_at ? 'Désinscrit·e' : x.keep ? (x.source === 'inscription' ? 'Inscrit·e par le lien' : 'Ajouté·e par le bureau') : 'Ne souhaite pas être réinvité·e'}</td>
+      <td><button class="link" data-g-del>Supprimer</button></td></tr>`).join('')}</tbody></table></div>` : '<p class="note">Le carnet est vide.</p>';
+  $('gb-list').querySelectorAll('[data-g-del]').forEach(b => b.onclick = async () => {
+    const tr = b.closest('tr'), id = tr.dataset.g;
+    if (!confirm('Supprimer cette personne du carnet et de tous les événements ? (à la demande de la personne, par exemple)')) return;
+    try { await rpc('delete_guest', { p_id: id }); tr.remove(); loadEvents(); } catch (err) { toast(err.message, 5000); }
+  });
+};
 const EA = { oui: 'Vient', non: 'Ne vient pas', peutetre: 'Peut-être', '': '—' };
 async function showEventDetail(id) {
   const d = await rpc('event_detail', { p_id: id }), e = d.event, inv = d.invites;
@@ -627,19 +725,27 @@ async function showEventDetail(id) {
   const rows = inv.map(i => ({ ...i, label: label(i) }));
   $('ev-detail').innerHTML = `<h2>Réponses — ${esc(e.title)}</h2>
     <div class="btns"><button class="btn" id="ev-print"><span>Imprimer la liste de présence</span></button></div>
-    <div class="tablewrap"><table class="t"><thead><tr><th>Membre</th><th>N°</th><th>Catégorie</th><th>Réponse</th><th>Date de réponse</th></tr></thead><tbody>
-    ${rows.map(i => `<tr><td>${esc(i.name)}</td><td>${esc(i.member_no || '')}</td><td>${esc(CAT[i.category] || '')}</td><td>${esc(i.label)}</td><td>${i.answered_at ? esc(fd(i.answered_at)) : ''}</td></tr>`).join('')}
+    <p class="note">${rows.filter(i => i.kind === 'membre').length} membre(s) · ${rows.filter(i => i.kind === 'invite').length} invité·e(s) extérieur·e(s)</p>
+    <div class="tablewrap"><table class="t"><thead><tr><th>Personne</th><th>N°</th><th>Catégorie</th><th>Réponse</th><th>Date de réponse</th><th></th></tr></thead><tbody>
+    ${rows.map(i => `<tr data-p="${esc(i.member_id)}"><td>${esc(i.name || '—')}${i.email ? `<div class="sub">${esc(i.email)}</div>` : ''}</td><td>${esc(i.member_no || '')}</td>
+      <td>${i.kind === 'invite' ? (i.signup_at ? 'Extérieur·e (inscrit·e par le lien)' : 'Extérieur·e') : esc(CAT[i.category] || '')}</td><td>${esc(i.label)}</td><td>${i.answered_at ? esc(fd(i.answered_at)) : ''}</td>
+      <td>${i.kind === 'invite' && e.status !== 'annule' ? '<button class="link" data-rm>Retirer</button>' : ''}</td></tr>`).join('')}
     </tbody></table></div>`;
+  $('ev-detail').querySelectorAll('[data-rm]').forEach(b => b.onclick = async () => {
+    const id = b.closest('tr').dataset.p;
+    if (!confirm('Retirer cette personne de l’événement ? (elle reste dans le carnet d’adresses)')) return;
+    try { await rpc('remove_event_guest', { p_event: e.id, p_id: id }); if (e.status === 'publie') await notify('event_promoted', e.id); showEventDetail(e.id); loadEvents(); } catch (err) { toast(err.message, 5000); }
+  });
   $('ev-detail').scrollIntoView({ behavior: 'smooth' });
   $('ev-print').onclick = () => {
     const list = rows.filter(i => i.place === 'confirme' || i.place === 'attente' || i.answer === 'peutetre');
     GRAH.printDoc({
       title: 'Liste de présence — ' + e.title, subtitle: GRAH.evWhen(e) + ' · ' + e.place,
       meta: [['Inscrit·es', String(rows.filter(i => i.place === 'confirme').length) + (e.capacity ? ' / ' + e.capacity : '')], ['Liste d’attente', String(rows.filter(i => i.place === 'attente').length)], ['Peut-être', String(rows.filter(i => i.answer === 'peutetre').length)]],
-      extra: '<table><thead><tr><th style="width:auto">Membre</th><th style="width:auto">N°</th><th style="width:auto">Réponse</th><th>Signature</th></tr></thead><tbody>' +
-        list.map(i => `<tr><td>${esc(i.name)}</td><td>${esc(i.member_no || '')}</td><td>${esc(i.label)}</td><td style="height:24pt;width:35%"></td></tr>`).join('') +
+      extra: '<table><thead><tr><th style="width:auto">Personne</th><th style="width:auto">N°</th><th style="width:auto">Réponse</th><th>Signature</th></tr></thead><tbody>' +
+        list.map(i => `<tr><td>${esc(i.name || i.email || '')}${i.kind === 'invite' ? ' (ext.)' : ''}</td><td>${esc(i.member_no || '')}</td><td>${esc(i.label)}</td><td style="height:24pt;width:35%"></td></tr>`).join('') +
         '<tr><td colspan="4" style="height:24pt"></td></tr><tr><td colspan="4" style="height:24pt"></td></tr></tbody></table>',
-      foot: 'Liste réservée au bureau : elle contient des données personnelles des membres.'
+      foot: 'Liste réservée au bureau : elle contient des données personnelles.'
     });
   };
 }

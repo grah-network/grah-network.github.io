@@ -76,7 +76,11 @@ textarea.input { min-height: 90px; resize: vertical; line-height: 1.45; }
   .ok { font-weight: 700; margin-top: 10px; min-height: 1.2em; }
   </style>
   <div id="load"><p class="lead">Chargement…</p></div>
-  <div id="bad" hidden><h1>Lien expiré ou invalide</h1><p class="lead">Ce lien ne correspond à aucune invitation. Vous pouvez répondre depuis votre espace membre.</p><a class="btn" href="../membre/#vie"><span>Mon espace membre</span></a></div>
+  <div id="bad" hidden><h1>Lien expiré ou invalide</h1><p class="lead" id="bad-msg">Ce lien ne correspond à aucune invitation. Si vous êtes membre, vous pouvez répondre depuis votre espace membre.</p><a class="btn" href="../membre/#vie"><span>Mon espace membre</span></a></div>
+  <div id="stop-box" hidden class="box" style="margin-bottom:22px">
+    <p id="stop-msg"><b>Ne plus recevoir d'invitations du GRAH ?</b><br>Vous ne serez plus invité·e à nos prochains événements. Votre réponse pour l'événement ci-dessous reste inchangée.</p>
+    <button class="btn ghost" id="stop-go" style="margin-top:10px"><span>Oui, ne plus m'inviter</span></button>
+  </div>
   <div id="ev" hidden>
     <div class="cover" id="ev-cover" hidden><img id="ev-img" alt=""></div>
     <p id="ev-hello" class="lead" style="margin-bottom:6px"></p>
@@ -85,6 +89,20 @@ textarea.input { min-height: 90px; resize: vertical; line-height: 1.45; }
     <div class="desc" id="ev-desc"></div>
     <p class="meta" id="ev-meta"></p>
     <div id="ev-closed" hidden><p class="lead" id="ev-closed-msg"></p></div>
+    <div id="su-form" hidden>
+      <h2 style="margin-top:6px">Inscription</h2>
+      <div class="field"><label for="su-name">Prénom et nom</label><input class="input" id="su-name" autocomplete="name" maxlength="120"></div>
+      <div class="field"><label for="su-email">E-mail</label><input class="input" id="su-email" type="email" autocomplete="email" maxlength="200"><small>Vous recevrez une confirmation et un lien pour changer d'avis.</small></div>
+      <div class="choices" style="margin-bottom:12px">
+        <label class="choice"><input type="radio" name="su-ans" value="oui" checked><div><b>Je viens</b></div></label>
+        <label class="choice"><input type="radio" name="su-ans" value="peutetre"><div><b>Peut-être</b></div></label>
+      </div>
+      <label class="check"><input type="checkbox" id="su-keep"><span>J'accepte que le GRAH garde mon adresse pour m'inviter à ses prochains événements (désinscription possible à tout moment, par le lien présent dans chaque invitation).</span></label>
+      <button class="btn" id="su-send"><span>M'inscrire</span></button>
+      <p class="ok" id="su-ok" role="status"></p>
+      <p class="err" id="su-err" role="alert"></p>
+      <p class="note">Vos nom et e-mail servent uniquement à l'organisation des événements du GRAH et ne sont jamais transmis. Accès ou suppression : contact@grah-network.com.</p>
+    </div>
     <div id="ev-form">
       <p style="margin-bottom:10px">Votre réponse actuelle : <span class="badge" id="ev-state"></span></p>
       <div class="choices">
@@ -97,7 +115,8 @@ textarea.input { min-height: 90px; resize: vertical; line-height: 1.45; }
       <p class="err" id="ev-err" role="alert"></p>
     </div>
     <p class="cal" id="ev-cal">Ajouter à mon agenda : <a class="link" id="ev-gcal" target="_blank" rel="noopener">Google Agenda</a> <button class="link" id="ev-ics">iPhone, Outlook… (.ics)</button></p>
-    <p style="margin-top:12px"><a class="link" href="../membre/#vie">Mon espace membre</a></p>
+    <p style="margin-top:12px" id="ev-member"><a class="link" href="../membre/#vie">Mon espace membre</a></p>
+    <p style="margin-top:12px" id="ev-unsub" hidden><button class="link" id="ev-unsub-go" style="padding:0;font-weight:400;color:var(--grey)">Ne plus recevoir d'invitations du GRAH</button></p>
   </div>
 </div>
 <script>
@@ -110,7 +129,7 @@ async function rpc(fn, args) {
   return d;
 }
 const notify = (type, id) => fetch(SB_URL + '/functions/v1/grah', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'notify', type, id }) }).catch(() => {});
-const q = new URLSearchParams(location.search), token = q.get('t') || '';
+const q = new URLSearchParams(location.search), token = q.get('t') || '', signup = q.get('i') || '';
 let ev = null;
 function render(msg) {
   $('load').hidden = true; $('ev').hidden = false;
@@ -123,18 +142,30 @@ function render(msg) {
   $('ev-desc').innerHTML = GRAH.rich(ev.description);
   $('ev-gcal').href = GRAH.gcal(ev);
   $('ev-meta').textContent = GRAH.evCounts(ev) + (ev.reply_by ? ' · réponse souhaitée avant le ' + GRAH.fmtDate(ev.reply_by) : '');
-  const st = GRAH.evState(ev); $('ev-state').textContent = st[0]; $('ev-state').className = 'badge ' + st[1];
+  const guest = ev.kind === 'invite' || signup;
+  $('ev-member').hidden = !!guest;
+  $('ev-unsub').hidden = !(ev.kind === 'invite' && !ev.unsubscribed);
+  if (signup) { $('ev-form').hidden = true; }
+  else { const st = GRAH.evState(ev); $('ev-state').textContent = st[0]; $('ev-state').className = 'badge ' + st[1]; }
   const started = new Date(ev.starts_at) < new Date(), closed = ev.reply_by && new Date(ev.reply_by) < new Date();
   if (ev.status === 'annule' || started) {
-    $('ev-form').hidden = true; $('ev-closed').hidden = false;
+    $('ev-form').hidden = true; $('su-form').hidden = true; $('ev-closed').hidden = false;
     $('ev-closed-msg').textContent = ev.status === 'annule' ? 'Cet événement est annulé.' : 'Cet événement a déjà commencé.';
     $('ev-cal').hidden = ev.status === 'annule';
     return;
   }
-  document.querySelectorAll('.choice').forEach(c => c.classList.toggle('off', closed && c.dataset.c !== 'non'));
+  if (signup) { $('su-form').hidden = !!closed; if (closed) { $('ev-closed').hidden = false; $('ev-closed-msg').textContent = 'Les inscriptions sont closes.'; } return; }
+  document.querySelectorAll('.choice[data-c]').forEach(c => c.classList.toggle('off', closed && c.dataset.c !== 'non'));
   if (msg) $('ev-ok').textContent = msg;
+  else if (q.get('inscrit') === '1') $('ev-ok').textContent = ev.my_place === 'attente' ? 'Inscription enregistrée : c’est complet pour le moment, vous êtes sur la liste d’attente. Une confirmation vous a été envoyée par e-mail.' : 'Inscription enregistrée ! Une confirmation vous a été envoyée par e-mail.';
 }
 (async () => {
+  if (signup) {
+    try { ev = await rpc('event_by_signup', { p_token: signup }); } catch (e) { ev = null; }
+    if (!ev) { $('load').hidden = true; $('bad').hidden = false; $('bad-msg').textContent = 'Ce lien d’inscription n’est plus actif. Écrivez-nous à contact@grah-network.com.'; return; }
+    document.title = 'Inscription — ' + ev.title + ' — GRAH!';
+    return render();
+  }
   if (token.length < 40) { $('load').hidden = true; $('bad').hidden = false; return; }
   try { ev = await rpc('event_by_token', { p_token: token }); } catch (e) { ev = null; }
   if (!ev) { $('load').hidden = true; $('bad').hidden = false; return; }
@@ -146,7 +177,35 @@ function render(msg) {
   const radio = pre && document.querySelector('input[name=ans][value=' + pre + ']');
   if (radio && !radio.closest('.off')) radio.checked = true;
   if (r && r !== cur && radio && !radio.closest('.off')) $('ev-ok').textContent = 'Appuyez sur « Confirmer ma réponse » pour l’enregistrer.';
+  if (q.get('stop') === '1' && ev.kind === 'invite' && !ev.unsubscribed) { $('stop-box').hidden = false; $('stop-box').scrollIntoView(); }
 })();
+// désinscription (personnes extérieures)
+const unsub = async () => {
+  try { await rpc('guest_unsubscribe', { p_token: token }); ev.unsubscribed = true;
+    $('stop-box').hidden = false; $('stop-go').hidden = true; $('ev-unsub').hidden = true;
+    $('stop-msg').innerHTML = '<b>C’est fait.</b><br>Vous ne recevrez plus d’invitations du GRAH. Vous pourrez toujours vous inscrire à un événement par un lien d’inscription.';
+  } catch (e) { $('stop-msg').textContent = 'Impossible pour le moment. Écrivez-nous à contact@grah-network.com.'; }
+};
+$('stop-go').onclick = unsub;
+$('ev-unsub-go').onclick = () => { $('stop-box').hidden = false; $('stop-box').scrollIntoView({ behavior: 'smooth' }); };
+// inscription par le lien partagé
+$('su-send').onclick = async () => {
+  $('su-err').textContent = ''; $('su-ok').textContent = '';
+  const name = $('su-name').value.trim(), email = $('su-email').value.trim(), ans = document.querySelector('input[name=su-ans]:checked').value;
+  if (name.length < 2) { $('su-err').textContent = 'Indiquez votre prénom et votre nom.'; return; }
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(email)) { $('su-err').textContent = 'Vérifiez votre adresse e-mail.'; return; }
+  $('su-send').disabled = true;
+  try {
+    const r = await rpc('event_signup', { p_token: signup, p_name: name, p_email: email, p_answer: ans, p_keep: $('su-keep').checked });
+    if (r.status === 'already') {
+      await notify('event_relink', ev.id);
+      $('su-form').innerHTML = '<p class="lead"><b>Vous êtes déjà sur la liste des invité·es.</b><br>Nous venons de vous renvoyer par e-mail votre lien personnel pour répondre ou changer d’avis.</p>';
+    } else {
+      await notify('event_signup', ev.id);
+      location.replace('./?t=' + r.token + '&inscrit=1');
+    }
+  } catch (e) { $('su-err').textContent = e.message.replace(/^.*?: /, ''); $('su-send').disabled = false; }
+};
 $('ev-send').onclick = async () => {
   const v = document.querySelector('input[name=ans]:checked')?.value;
   $('ev-err').textContent = ''; $('ev-ok').textContent = '';
