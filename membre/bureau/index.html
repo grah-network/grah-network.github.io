@@ -135,15 +135,15 @@ table.t th { font-size: 12.5px; text-transform: uppercase; letter-spacing: .04em
           <p class="note" style="margin:0 0 8px">Pour dire en quelques mots pourquoi vous écrivez, par exemple : « Bonjour à toutes et à tous, à l'approche de la Journée internationale des migrant·e·s, nous organisons… ». Signez si vous le souhaitez.</p>
           <span class="label" id="ev-im-l" style="font-size:13px">Pour les membres</span>
           <div class="rte"><div class="rte-bar" data-for="ev-intro-m"></div>
-            <div class="input rte-ed rich small" id="ev-intro-m" contenteditable="true" role="textbox" aria-multiline="true" aria-labelledby="ev-im-l" data-ph="Bonjour à toutes et à tous,…"></div></div>
+            <div class="input rte-ed rich small" id="ev-intro-m" contenteditable="true" spellcheck="false" role="textbox" aria-multiline="true" aria-labelledby="ev-im-l" data-ph="Bonjour à toutes et à tous,…"></div></div>
           <span class="label" id="ev-ig-l" style="font-size:13px;margin-top:12px">Pour les invité·es extérieur·es <span style="font-weight:400;color:var(--grey)">(vide = même texte que pour les membres)</span></span>
           <div class="rte"><div class="rte-bar" data-for="ev-intro-g"></div>
-            <div class="input rte-ed rich small" id="ev-intro-g" contenteditable="true" role="textbox" aria-multiline="true" aria-labelledby="ev-ig-l" data-ph="Bonjour, le GRAH est une association nîmoise…"></div></div>
+            <div class="input rte-ed rich small" id="ev-intro-g" contenteditable="true" spellcheck="false" role="textbox" aria-multiline="true" aria-labelledby="ev-ig-l" data-ph="Bonjour, le GRAH est une association nîmoise…"></div></div>
         </div>
         <div class="field"><span class="label" id="ev-desc-l">Présentation</span>
           <div class="rte">
             <div class="rte-bar" data-for="ev-desc"></div>
-            <div class="input rte-ed rich" id="ev-desc" contenteditable="true" role="textbox" aria-multiline="true" aria-labelledby="ev-desc-l" data-ph="Ce que l'on fera, ce qu'il faut apporter…"></div>
+            <div class="input rte-ed rich" id="ev-desc" contenteditable="true" spellcheck="false" role="textbox" aria-multiline="true" aria-labelledby="ev-desc-l" data-ph="Ce que l'on fera, ce qu'il faut apporter…"></div>
           </div></div>
         <div class="field"><span class="label">Image <span style="font-weight:400;color:var(--grey)">(affiche ou photo, en haut de l'invitation)</span></span>
           <div class="art" style="align-items:center"><div id="ev-thumb"></div><div><button class="link" id="ev-img-btn">Choisir une image</button> <button class="link" id="ev-img-del" hidden>Retirer</button><input type="file" id="ev-img" accept="image/*" hidden></div></div></div>
@@ -648,7 +648,7 @@ function guestPanel(e, box) {
   slot.innerHTML = `<div class="box soft guestbox">
     <b>Inviter des personnes extérieures</b>
     <p class="note" style="margin:4px 0 8px">Collez des adresses e-mail : une par ligne ou séparées par des virgules, « Prénom Nom &lt;adresse&gt; » accepté (copie depuis Gmail ou un tableau). Elles partagent les places et la liste d’attente avec les membres. Une adresse de membre reçoit l’invitation de membre.</p>
-    <textarea class="input" data-g-text placeholder="marie.dupont@exemple.fr&#10;Paul Martin <paul@exemple.fr>"></textarea>
+    <textarea class="input" data-g-text spellcheck="false" placeholder="marie.dupont@exemple.fr&#10;Paul Martin <paul@exemple.fr>"></textarea>
     <div class="btns"><button class="btn yellow" data-g-add><span>${pub ? 'Ajouter et envoyer l’invitation' : 'Ajouter (envoi à la publication)'}</span></button><button class="link" data-g-book>Ajouter tout le carnet d’adresses</button></div>
     <p class="note" data-g-res></p>
     <hr>
