@@ -614,7 +614,7 @@ async function loadEvents() {
     const on = (sel, fn) => box.querySelector(sel)?.addEventListener('click', fn);
     on('[data-edit]', () => { evForm(e); window.scrollTo({ top: 0, behavior: 'smooth' }); });
     on('[data-test]', async () => {
-      try { await rpc('event_test_invite', { p_event: e.id }); const n = await notify('event_test', e.id); toast(n ? `E-mail test envoyé à votre adresse ${lastVia === 'ovh' ? '(depuis la boîte contact@ – OVH)' : '(par Brevo)'}` : 'E-mail test non envoyé', 6000); }
+      try { await rpc('event_test_invite', { p_event: e.id }); const n = await notify('event_test', e.id); toast(n ? `${n > 1 ? n + ' e-mails test envoyés (version membres + version invité·es extérieur·es)' : 'E-mail test envoyé'} à votre adresse ${lastVia === 'ovh' ? '— depuis la boîte contact@ (OVH)' : '— par Brevo'}` : 'E-mail test non envoyé', 7000); }
       catch (err) { toast(err.message, 5000); }
     });
     on('[data-publish]', async () => {
